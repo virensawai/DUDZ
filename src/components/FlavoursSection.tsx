@@ -15,7 +15,7 @@ function LabelLedger({ flavor }: { flavor: FlavorSpec }) {
         </div>
         <dl className="label-ledger__rows">
           {flavor.nutrition.map((row) => (
-            <div key={row.label} className="label-ledger__row">
+            <div key={row.label} className="label-ledger__row" data-anim="ledger-row">
               <dt>{row.label}</dt>
               <dd>{row.value}</dd>
             </div>

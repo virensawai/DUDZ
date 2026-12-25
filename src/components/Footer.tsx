@@ -9,12 +9,12 @@ export function Footer({ onSelectAndScroll }: FooterProps) {
   return (
     <footer id="contact" className="site-footer">
       <div className="container">
-        <div className="footer-mast">
+        <div className="footer-mast" data-anim="footer-mast">
           <DudzLogo aria-label="DUDZ" />
         </div>
 
         <div className="footer-grid">
-          <div>
+          <div data-anim="footer-col">
             <h2 className="footer-heading">Flavours</h2>
             <ul className="footer-list">
               {FLAVORS.map((item) => (
@@ -31,7 +31,7 @@ export function Footer({ onSelectAndScroll }: FooterProps) {
             </ul>
           </div>
 
-          <div>
+          <div data-anim="footer-col">
             <h2 className="footer-heading">Explore</h2>
             <ul className="footer-list">
               <li>
@@ -52,7 +52,7 @@ export function Footer({ onSelectAndScroll }: FooterProps) {
             </ul>
           </div>
 
-          <div>
+          <div data-anim="footer-col">
             <h2 className="footer-heading">Contact</h2>
             <ul className="footer-list">
               <li>
@@ -69,7 +69,7 @@ export function Footer({ onSelectAndScroll }: FooterProps) {
           </div>
         </div>
 
-        <div className="footer-colophon">
+        <div className="footer-colophon" data-anim="footer-colophon">
           <span>DUDZ. Good Time No Regret.</span>
           <span>0.0% alcohol, 250 ml, please recycle.</span>
         </div>

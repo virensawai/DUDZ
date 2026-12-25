@@ -37,7 +37,7 @@ function fbm(x: number, y: number, octaves = 4): number {
  * tendril falloff). Avoids round "cotton ball" blobs when layers overlap.
  */
 export function createVapourTexture(variant = 0): THREE.CanvasTexture {
-  const size = 256
+  const size = 128
   const canvas = document.createElement('canvas')
   canvas.width = size
   canvas.height = size

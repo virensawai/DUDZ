@@ -1,13 +1,16 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { DudzLogo } from './components/DudzLogo'
 import { FlavoursSection } from './components/FlavoursSection'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
 import { StorySection } from './components/StorySection'
 import { FLAVOR_MAP, FLAVORS, VIEW_ANGLES, type CanViewAngle, type FlavorId } from './data/flavors'
-import { CanStage } from './scene/CanStage'
+
+const CanStage = lazy(() =>
+  import('./scene/CanStage').then((m) => ({ default: m.CanStage }))
+)
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -443,15 +446,23 @@ export function App() {
             <DudzLogo />
           </div>
 
-          {/* 3D GLB can layer (React Three Fiber) */}
+          {/* 3D GLB can layer (React Three Fiber, lazy chunk for instant first paint) */}
           <div className="hero-canvas-layer">
-            <CanStage
-              activeFlavor={activeFlavorId}
-              viewAngle={viewAngle}
-              showDroplets={showDroplets}
-              reducedMotion={reducedMotion}
-              onManualSpin={handleManualSpin}
-            />
+            <Suspense
+              fallback={
+                <div className="stage-loader" aria-live="polite">
+                  <span className="stage-loader__pill">Loading 3D can…</span>
+                </div>
+              }
+            >
+              <CanStage
+                activeFlavor={activeFlavorId}
+                viewAngle={viewAngle}
+                showDroplets={showDroplets}
+                reducedMotion={reducedMotion}
+                onManualSpin={handleManualSpin}
+              />
+            </Suspense>
           </div>
 
           <div className="container hero-content">
